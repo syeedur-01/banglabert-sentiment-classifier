@@ -1,0 +1,37 @@
+SentNoB-BanglaBERT — Phase 9 Error Analysis Summary
+=======================================================
+
+Total test samples      : 1586
+Total misclassified     : 394 (24.8%)
+
+Per-class error rates:
+  Neutral      : 169/361 (46.8%)
+  Positive     : 134/654 (20.5%)
+  Negative     : 91/571 (15.9%)
+
+NEUTRAL CLASS ANALYSIS:
+  Total neutral samples : 361
+  Misclassified         : 169
+  Recall                : 0.5319
+  Skew direction        : → NEGATIVE
+  Predicted as Positive : 84 (49.7%)
+  Predicted as Negative : 85 (50.3%)
+
+Interpretation:
+  Neutral is the hardest class (F1=0.54). Two main failure modes:
+  1. Mildly positive-toned neutral text → model predicts Positive.
+  2. Mildly negative-toned neutral text → model predicts Negative.
+  This is expected behaviour: Neutral is inherently ambiguous,
+  sitting between two polar sentiment classes. Even human annotators
+  would disagree on many of these examples.
+
+Error category breakdown (all misclassifications):
+  other/ambiguous           : 339
+  long_input                : 40
+  emoji_heavy               : 9
+  short_input               : 7
+
+Recommendations for future work:
+  - Class weighting during training to up-weight Neutral.
+  - Data augmentation for the Neutral class.
+  - Review annotator agreement scores for Neutral samples.

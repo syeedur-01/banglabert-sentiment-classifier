@@ -1,0 +1,12 @@
+SentNoB-BanglaBERT — Test Set Evaluation
+==================================================
+
+              precision    recall  f1-score   support
+
+     Neutral     0.5565    0.5319    0.5439       361
+    Positive     0.8280    0.7951    0.8112       654
+    Negative     0.7830    0.8406    0.8108       571
+
+    accuracy                         0.7516      1586
+   macro avg     0.7225    0.7225    0.7220      1586
+weighted avg     0.7500    0.7516    0.7502      1586

@@ -1,0 +1,56 @@
+# ── Dataset files ─────────────────────────────────────────────────────────────
+data/raw/
+data/processed/
+
+# ── Model checkpoints (too large for git) ─────────────────────────────────────
+models/
+
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+*.spec
+
+# ── Jupyter Notebooks ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── Virtual environments ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+.conda/
+
+# ── Editor / IDE ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Kaggle credentials (never commit these) ───────────────────────────────────
+*.kaggle/
+kaggle.json
+
+# ── Hugging Face cache ────────────────────────────────────────────────────────
+.cache/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Pytest ────────────────────────────────────────────────────────────────────
+.pytest_cache/
+htmlcov/
+.coverage
