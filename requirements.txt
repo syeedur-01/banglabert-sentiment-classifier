@@ -1,0 +1,31 @@
+# PyTorch (adjust index-url depending on your CUDA/CPU platform)
+# For CUDA 12.4: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+torch
+
+# Hugging Face stack
+transformers
+datasets
+tokenizers
+accelerate
+evaluate
+
+# Machine Learning & Data Science
+scikit-learn
+pandas
+numpy
+matplotlib
+pyyaml
+
+# Kaggle API
+kaggle
+
+# Jupyter Notebook Environment & Tools
+jupyter
+nbconvert
+ipykernel
+
+# Testing
+pytest
+
+# BanglaBERT text normalizer (MUST be installed from the GitHub repository)
+git+https://github.com/csebuetnlp/normalizer.git
