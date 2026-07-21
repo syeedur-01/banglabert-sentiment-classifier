@@ -108,22 +108,20 @@ conda activate banglasent
 
 ### 3. Install dependencies
 
+You can install all requirements at once using the `requirements.txt` file:
+
 ```bash
-# PyTorch with CUDA 12.4 (for RTX 40-series GPUs)
+# Install PyTorch with CUDA 12.4 support (recommended for GPUs)
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
 
-# Hugging Face stack + ML tools
-pip install transformers datasets tokenizers accelerate evaluate \
-            scikit-learn pandas numpy matplotlib kaggle jupyter nbconvert
-
-# BanglaBERT text normalizer — MUST be installed from GitHub, not PyPI
-pip install git+https://github.com/csebuetnlp/normalizer
+# Install the rest of the dependencies
+pip install -r requirements.txt
 
 # Register the kernel for Jupyter notebooks
 python -m ipykernel install --user --name banglasent --display-name "Python (banglasent)"
 ```
 
-> **Note:** The `normalizer` package on PyPI is unrelated to `csebuetnlp/normalizer`. Always install from the GitHub URL above.
+> **Note:** The `normalizer` package on PyPI is unrelated to `csebuetnlp/normalizer`. The `requirements.txt` correctly installs it directly from the GitHub repository.
 
 ### 4. Download the dataset
 
@@ -187,6 +185,31 @@ python src/evaluation/error_analysis.py
 jupyter lab notebooks/01_eda.ipynb
 ```
 
+### Run inference (Phase 10)
+
+You can run sentiment prediction on single sentences, launch an interactive REPL, or process files in batch mode:
+
+```bash
+# Single sentence prediction
+python src/inference/predict.py "আমি আজকে অনেক ভালো আছি!"
+
+# Interactive REPL mode
+python src/inference/predict.py --interactive
+
+# Batch prediction from file (one sentence per line)
+python src/inference/predict.py --file inputs.txt --output-json results.json
+```
+
+### Run automated tests (Phase 11)
+
+```bash
+# Run fast tests only (excluding model load)
+pytest tests/ -v
+
+# Run full test suite (including model and tokenizer tests)
+pytest tests/ -v --run-slow
+```
+
 ---
 
 ## Label Mapping
@@ -246,6 +269,6 @@ See [`plan.md`](plan.md) for the full 12-phase implementation blueprint.
 | 7 | Model Training | ✅ Done |
 | 8 | Model Evaluation | ✅ Done |
 | 9 | Error Analysis | ✅ Done |
-| 10 | Inference Pipeline | ⏳ Pending |
-| 11 | Testing | ⏳ Pending |
+| 10 | Inference Pipeline | ✅ Done |
+| 11 | Testing | ✅ Done |
 | 12 | GitHub Preparation | ⏳ Pending |
